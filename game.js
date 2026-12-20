@@ -183,8 +183,16 @@ function drawGame(){const P=S.p,B=S.boss;
  T('LINK '+(S.att?'ON  x'+nA():'OFF'),16,H-12,14,S.att?'#8f8':'#89a','left');
  if(S.warn>0&&Math.floor(mt*4)%2)T('WARNING',W/2,H/2,46,'#f55');
  btn(W/2-24,88,48,32,'II',()=>{scene='pause';joy=null;hold=0},20);
- tb=[];if('ontouchstart' in window||navigator.maxTouchPoints>0){tb=[{id:'fire',x:W-90,y:H-85,r:52,l:'FIRE',c:'#f55'},{id:'sp',x:W-215,y:H-65,r:38,l:'SPEC',c:'#fd4'},{id:'lk',x:W-90,y:H-195,r:38,l:'LINK',c:'#6cf'}];
-  tb.forEach(t=>{g.fillStyle=t.c+(t.id=='fire'&&hold?'88':'44');g.beginPath();g.arc(t.x,t.y,t.r,0,7);g.fill();g.strokeStyle=t.c;g.lineWidth=2;g.stroke();T(t.l,t.x,t.y+5,14)})}
+ tb=[];if('ontouchstart' in window||navigator.maxTouchPoints>0){tb=[{id:'fire',x:W-90,y:H-85,r:52,l:'FIRE',c:'#ff5555'},{id:'sp',x:W-215,y:H-65,r:38,l:'SPEC',c:'#ffdd44'},{id:'lk',x:W-90,y:H-195,r:38,l:'LINK',c:'#66ccff'}];
+  // touch buttons: dark disc, coloured ring, and an icon cut from the sprite sheet
+  tb.forEach(t=>{const on=t.id=='fire'?hold:t.id=='lk'?S.att:!!S.sw;
+   g.fillStyle=(t.id=='fire'&&hold)?'#552233cc':'#0a1230aa';g.beginPath();g.arc(t.x,t.y,t.r,0,7);g.fill();
+   g.strokeStyle=on?'#ffffff':t.c;g.lineWidth=3;g.stroke();
+   if(on)glow(t.x,t.y,t.r+8,'#66aaff',.25);
+   if(t.id=='fire')spr('bolt',t.x,t.y-8,2.2,-Math.PI/2);
+   else if(t.id=='sp')spr('pu_'+(S.sw||'burst'),t.x,t.y-7,1.3,0,S.sw?1:.35);
+   else spr('p1',t.x,t.y-7,.75,-Math.PI/2);
+   T(t.l,t.x,t.y+t.r-12,13)})}
  if(joy){g.strokeStyle='#fff6';g.lineWidth=3;g.beginPath();g.arc(joy.ox,joy.oy,50,0,7);g.stroke();g.fillStyle='#fff4';g.beginPath();g.arc(joy.ox+joy.dx*40,joy.oy+joy.dy*40,22,0,7);g.fill()}}
 // the screens drawn on top of the game: intro card, pause, mission clear, game over
 function overlay(){
