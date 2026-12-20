@@ -208,7 +208,7 @@ function overlay(){
 function drawMenu(){const cx=W/2,y=Math.sin(mt*1.5)*8,m=scene=='menu';
  const gr=g.createLinearGradient(cx-260,0,cx+260,0);gr.addColorStop(0,'#6cf');gr.addColorStop(1,'#b8f');
  g.save();g.shadowColor='#6cf';g.shadowBlur=24;g.fillStyle=gr;g.font='bold 88px system-ui,sans-serif';g.textAlign='center';g.fillText('VOIDLANCE',cx,m?130:100);g.restore();
- g.fillStyle='#fa4';g.beginPath();g.roundRect(cx-100,m?146:116,200,26,13);g.fill();T('PROTOTYPE BUILD v0.2',cx,m?164:134,14,'#210');
+ g.fillStyle='#fa4';g.beginPath();g.roundRect(cx-100,m?146:116,200,26,13);g.fill();T('PROTOTYPE BUILD v0.3',cx,m?164:134,14,'#210');
  if(m){spr('p0',150,310+y,2);spr('p1',100,380-y,1.3);spr('p2',100,240-y,1.3);spr('b1',W-140,300-y,1.5,0,.8);spr('e_r1',W-330,160+y,1.2);spr('bug_g',W-300,430-y,1.2);
   btn(cx-130,200,260,52,'CAMPAIGN',()=>start(0));btn(cx-130,262,260,52,'MISSION SELECT',()=>{scene='missions'});btn(cx-130,324,260,52,'HOW TO PLAY',()=>{scene='help'});btn(cx-130,386,260,52,'SETTINGS',()=>{scene='set'});
   T('BEST SCORE  '+cfg.best,cx,468,18,'#9ab');T('Early prototype - sprites from supplied sheet, more content in development',cx,H-16,13,'#789')}
