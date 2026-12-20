@@ -25,9 +25,9 @@
 <canvas id="c"></canvas>
 <div id="rot">Turn your phone sideways<br>to play</div>
 <!-- load order matters: sprite positions, then mission data, then the game itself -->
-<script src="sprites.js"></script>
-<script src="data.js"></script>
-<script src="game.js"></script>
+<script src="sprites.js?v=3"></script>
+<script src="data.js?v=3"></script>
+<script src="game.js?v=3"></script>
 <script>
 // lets the browser offer "install" and makes the game work offline (needs https, which GitHub Pages has)
 if ('serviceWorker' in navigator) addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
